@@ -1,6 +1,7 @@
 import customtkinter as ctk   # For modern GUI (buttons, labels, window)
 from datetime import datetime # To get current time & date
 import requests               # To fetch weather from internet (API)
+from scrolling_text import start_scrolling # To get scrollable text (facts)
 
 
 # Main App Class (inherits from CTk window)
@@ -86,6 +87,18 @@ class DigitalClock(ctk.CTk):
         # ==============================
         # 7. START FUNCTIONS
         # ==============================
+        # 1. Create a Canvas instead of a Label
+        self.scroll_canvas = ctk.CTkCanvas(
+            self, 
+            height=50, 
+            bg="black", 
+            highlightthickness=0 # Removes the border
+        )
+        self.scroll_canvas.grid(row=3, column=0, columnspan=7, sticky="ew")
+        
+        # start scrolling
+        start_scrolling(self.scroll_canvas, self)
+        
         self.get_live_weather() 
         self.update_clock() 
 
@@ -128,6 +141,7 @@ class DigitalClock(ctk.CTk):
                 widget.configure(text_color="#222222")
         
         self.after(1000, self.update_clock)
+
 
 
 # ==================================
